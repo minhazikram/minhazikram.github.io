@@ -501,7 +501,7 @@ function blank(){print('&nbsp;');}
 function linkify(v){const val=esc(v);if(/^https?:\/\//i.test(v))return '<a href="'+val+'" target="_blank" rel="noopener">'+val+'</a>';if(v.indexOf('@')>-1&&v.indexOf(' ')===-1)return '<a href="mailto:'+val+'">'+val+'</a>';return val;}
 
 const commands={
-  help(){print('Commands — type one or click a chip:');const it=[['whoami','who I am'],['about','longer intro'],['skills','tools &amp; techniques'],['projects','pentest reports &amp; labs'],['experience','work history'],['certs','certifications'],['education','school &amp; grades'],['ctf','competitions &amp; rankings'],['languages','spoken languages'],['contact','reach me'],['banner','show banner'],['clear','wipe screen'],['help','this list']];let t='<table>';it.forEach(([c,d])=>t+='<tr><td class="accent">'+c+'</td><td class="dim">'+d+'</td></tr>');print(t+'</table>');},
+  help(){print('Commands — type one or click a chip:');const it=[['whoami','who I am'],['about','longer intro'],['skills','tools &amp; techniques'],['languages','spoken languages'],['projects','pentest reports &amp; labs'],['experience','work history'],['certs','certifications'],['education','school &amp; grades'],['ctf','competitions &amp; rankings'],['contact','reach me'],['banner','show banner'],['clear','wipe screen'],['help','this list']];let t='<table>';it.forEach(([c,d])=>t+='<tr><td class="accent">'+c+'</td><td class="dim">'+d+'</td></tr>');print(t+'</table>');},
   whoami(){print('<span class="accent">'+esc(PROFILE.name)+'</span> <span class="dim">//</span> '+esc(PROFILE.role));print('<span class="amber">"'+esc(PROFILE.tagline)+'"</span>');blank();let t='<table>';for(const k in PROFILE.info)t+='<tr><td class="purple">'+esc(k)+'</td><td>'+esc(PROFILE.info[k])+'</td></tr>';print(t+'</table>');},
   about(){PROFILE.about.forEach(l=>print(esc(l)));},
   skills(){for(const g in PROFILE.skills){print('<span class="accent">['+esc(g)+']</span>');print('  '+PROFILE.skills[g].map(esc).join('  <span class="dim">·</span>  '));blank();}},
@@ -648,7 +648,7 @@ input.addEventListener('keydown',e=>{
 });
 document.querySelector('.window').addEventListener('click',()=>{if(!booting)input.focus();});
 
-const chipCmds=['whoami','about','skills','projects','experience','certs','education','ctf','languages','contact','help'];
+const chipCmds=['whoami','about','skills','languages','projects','experience','certs','education','ctf','contact','help'];
 const cw=document.getElementById('chips');
 chipCmds.forEach(c=>{const b=document.createElement('span');b.className='chip';b.textContent=c;b.addEventListener('click',()=>{
   if(booting)return;
