@@ -69,10 +69,11 @@
   .hero .lead{margin-top:14px;color:#ffc2c2;max-width:520px;font-size:.95rem}
   .hero-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
   /* language switch */
-  .langsw{position:absolute;top:16px;right:18px;z-index:6;display:flex;gap:3px;
-          background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px}
+  .langsw{position:fixed;top:14px;right:16px;z-index:60;display:flex;gap:3px;
+          background:rgba(8,14,8,.82);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;
+          box-shadow:0 2px 12px rgba(0,0,0,.28);backdrop-filter:blur(4px)}
   .langsw button{font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;border:none;
-                 background:transparent;color:#ffd9d9;padding:4px 11px;border-radius:999px;transition:.12s}
+                 background:transparent;color:#e9eee9;padding:4px 11px;border-radius:999px;transition:.12s}
   .langsw button.on{background:var(--accent);color:#06240a}
   .btn{display:inline-block;padding:10px 20px;border-radius:7px;font-size:.9rem;font-weight:700;
        font-family:var(--mono);cursor:pointer;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;transition:.14s}
@@ -239,6 +240,18 @@
   </div>
 </section>
 
+<!-- live session recon panel: fixed corner on desktop, above the terminal on mobile -->
+<aside class="recon" id="recon" aria-hidden="true">
+  <div class="recon-hd" id="recon-hd">live session</div>
+  <div class="recon-row"><span>visitor</span><b id="rc-name">—</b></div>
+  <div class="recon-row"><span>ip</span><b id="rc-ip">…</b></div>
+  <div class="recon-row"><span>location</span><b id="rc-geo">…</b></div>
+  <div class="recon-row"><span>browser</span><b id="rc-br">—</b></div>
+  <div class="recon-row"><span>os</span><b id="rc-os">—</b></div>
+  <div class="recon-row"><span>screen</span><b id="rc-screen">—</b></div>
+  <div class="recon-row"><span>timezone</span><b id="rc-tz">—</b></div>
+</aside>
+
 <!-- ===================== INTERACTIVE TERMINAL ===================== -->
 <section class="term-section" id="terminal">
   <div class="wrap">
@@ -257,18 +270,6 @@
     </div>
   </div>
 </section>
-
-<!-- live session recon panel (fills in after sign-in) -->
-<aside class="recon" id="recon" aria-hidden="true">
-  <div class="recon-hd" id="recon-hd">live session</div>
-  <div class="recon-row"><span>visitor</span><b id="rc-name">—</b></div>
-  <div class="recon-row"><span>ip</span><b id="rc-ip">…</b></div>
-  <div class="recon-row"><span>location</span><b id="rc-geo">…</b></div>
-  <div class="recon-row"><span>browser</span><b id="rc-br">—</b></div>
-  <div class="recon-row"><span>os</span><b id="rc-os">—</b></div>
-  <div class="recon-row"><span>screen</span><b id="rc-screen">—</b></div>
-  <div class="recon-row"><span>timezone</span><b id="rc-tz">—</b></div>
-</aside>
 
 <footer class="wrap" id="siteFooter">built by Minhazuddin Ikram · hosted on GitHub Pages · all artwork original</footer>
 
