@@ -73,6 +73,17 @@
   .frame .br{bottom:-8px;right:-8px;border-left:none;border-top:none}
   @media(max-width:640px){.hero-inner{flex-direction:column-reverse;align-items:flex-start;gap:26px}.hero-text{max-width:100%}.frame{width:150px;height:150px}.hero{min-height:auto;padding:46px 0}}
 
+  /* ============ LOCATION MAP ============ */
+  .loc-section{padding:42px 0;background:#070d08;border-top:1px solid #122012;border-bottom:1px solid #122012}
+  .loc-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .loc-info{flex:1;min-width:240px}
+  .loc-info h3{font-size:1.15rem;margin:8px 0;color:var(--text)}
+  .loc-sub{color:var(--dim);font-size:.9rem}
+  .loc-map{flex:1;min-width:280px}
+  .loc-map iframe{width:100%;height:240px;border:2px solid #ff2e2e;border-radius:12px;display:block;
+                  box-shadow:0 0 22px rgba(255,46,46,.25);background:#0c140c;
+                  filter:invert(.92) hue-rotate(180deg) brightness(.9) contrast(1.05)}
+
   /* ============ TERMINAL (green gamma) ============ */
   .term-section{padding:46px 0 60px}
   .section-label{color:var(--purple);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
@@ -151,6 +162,22 @@
           <span>add <b>profile.jpg</b><br>next to index.html</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOCATION ===================== -->
+<section class="loc-section">
+  <div class="wrap loc-wrap">
+    <div class="loc-info">
+      <div class="section-label">// location</div>
+      <h3>📍 Based in Toronto, Ontario · Canada</h3>
+      <p class="loc-sub">Permanent Resident, eligible to work in Canada · open to on-site &amp; remote offensive security roles.</p>
+    </div>
+    <div class="loc-map">
+      <!-- Free OpenStreetMap embed (no API key). To move the pin, change the marker lat,lon and bbox below. -->
+      <iframe title="Toronto, Canada" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-79.64%2C43.58%2C-79.12%2C43.86&amp;layer=mapnik&amp;marker=43.6532%2C-79.3832"></iframe>
     </div>
   </div>
 </section>
