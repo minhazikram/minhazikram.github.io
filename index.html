@@ -126,6 +126,10 @@
   .chip{font-size:12px;cursor:pointer;background:#0e1c0f;border:1px solid #27521f;color:var(--text);
         padding:4px 10px;border-radius:6px;transition:.12s;user-select:none}
   .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chips.locked{opacity:.4}
+  .chips.locked .chip{cursor:not-allowed}
+  .idcall{color:var(--amber);font-weight:700;font-size:1.04rem;letter-spacing:.3px;animation:idpulse 1.3s ease-in-out infinite}
+  @keyframes idpulse{0%,100%{opacity:1}50%{opacity:.5}}
   .inputrow{display:flex;align-items:center;padding:10px 16px 14px}
   .inputrow .ps1{color:var(--accent);white-space:nowrap;margin-right:8px}
   #cmd{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--mono);font-size:15px;caret-color:var(--accent)}
@@ -546,7 +550,13 @@ function boot(i){if(i<bootLines.length){print('<span class="dim">'+bootLines[i][
 
 // --- ask the visitor's name, then personalise the prompt ---
 function sanitizeName(s){let n=String(s).trim().split(/\s+/)[0]||'';n=n.replace(/[^A-Za-z0-9_\-.]/g,'');return n.slice(0,20);}
-function askName(){awaitingName=true;print('<span class="purple">▸ identify yourself</span> <span class="dim">— type a name or callsign and hit Enter</span>');ps1.textContent='your name ›';input.value='';input.focus();}
+function askName(){
+  awaitingName=true; lockChips(true);
+  blank();
+  print('<span class="idcall">▸ WHO GOES THERE?  Type your name below &amp; press Enter ⏎</span>');
+  print('<span class="dim">(the commands below unlock once you sign in)</span>');
+  ps1.textContent='your name ›'; input.value=''; input.focus();
+}
 function setVisitor(raw){
   const shown=String(raw).trim();
   visitorName=sanitizeName(raw)||'guest';
@@ -623,7 +633,8 @@ function handleRiddle(raw){
   if(riddleTries>=3){print('<span class="red">✗ not it.</span> <span class="dim">the answer was</span> <span class="accent">'+esc(currentRiddle.a[0])+'</span>');return finishRiddle();}
   print('<span class="red">✗ not quite.</span> <span class="dim">try again, or type `hint` / `skip`.</span>');
 }
-function finishRiddle(){awaitingRiddle=false;ps1.textContent=promptStr();blank();print('<span class="dim">dropping you at the shell…</span>');blank();showBanner();input.focus();}
+function finishRiddle(){awaitingRiddle=false;lockChips(false);ps1.textContent=promptStr();blank();print('<span class="dim">dropping you at the shell…</span>');blank();showBanner();input.focus();}
+function lockChips(on){const c=document.getElementById('chips');if(c)c.classList.toggle('locked',!!on);}
 
 const history=[];let hIdx=-1;
 input.addEventListener('keydown',e=>{
@@ -639,7 +650,13 @@ document.querySelector('.window').addEventListener('click',()=>{if(!booting)inpu
 
 const chipCmds=['whoami','about','skills','projects','experience','certs','education','ctf','languages','contact','help'];
 const cw=document.getElementById('chips');
-chipCmds.forEach(c=>{const b=document.createElement('span');b.className='chip';b.textContent=c;b.addEventListener('click',()=>{if(booting)return;run(c);input.focus();});cw.appendChild(b);});
+chipCmds.forEach(c=>{const b=document.createElement('span');b.className='chip';b.textContent=c;b.addEventListener('click',()=>{
+  if(booting)return;
+  if(awaitingName){print('<span class="amber">☝ enter your name above first — then these commands work.</span>');input.focus();return;}
+  if(awaitingRiddle){print('<span class="amber">answer the riddle (or type \'skip\') first.</span>');input.focus();return;}
+  run(c);input.focus();
+});cw.appendChild(b);});
+lockChips(true);
 
 // binary rain in the red banner
 (function(){const wrap=document.getElementById('binrain');const cols=14;for(let i=0;i<cols;i++){const s=document.createElement('div');s.className='bincol';s.style.left=(i/cols*100)+'%';s.style.animationDuration=(6+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*8)+'s';let txt='';for(let j=0;j<40;j++)txt+=(Math.random()<.5?'0':'1')+'\n';s.textContent=txt;wrap.appendChild(s);}})();
