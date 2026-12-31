@@ -212,7 +212,7 @@
     <div class="loc-info">
       <div class="section-label" id="labelLoc">// location</div>
       <h3 id="locTitle">📍 Based in Toronto, Ontario · Canada</h3>
-      <p class="loc-sub" id="locSub">Permanent Resident, eligible to work in Canada · open to on-site &amp; remote cybersecurity roles — Red or Blue team.</p>
+      <p class="loc-sub" id="locSub">Permanent Resident, eligible to work in Canada. Open to cybersecurity roles — offensive or defensive (Red / Blue team), on-site or remote. Speaks English and French.</p>
     </div>
     <div class="loc-map">
       <!-- Free OpenStreetMap embed (no API key). To move the pin, change the marker lat,lon and bbox below. -->
@@ -272,7 +272,8 @@ const PROFILES_en = {
     "focus":"Offensive Security / Red Teaming",
     "status":"Student @ Seneca — open to offensive roles",
     "tryhackme":"lillhulk — top 8% (Platinum)",
-    "graduation":"Expected April 2027"
+    "graduation":"Expected April 2027",
+    "languages":"English (fluent) · French (B2 speaking)"
   },
   skills: {
     "offensive / pentest":["Network, web-app & cloud pentesting","Metasploit","Burp Suite","Gobuster","Netcat","OWASP Top 10","Linux privilege escalation","Reverse engineering (fundamentals)","Attacker TTPs (MITRE ATT&CK)","Layer-2 attacks (ARP spoofing, DHCP starvation)"],
@@ -282,9 +283,12 @@ const PROFILES_en = {
     "cloud security (AWS)":["VPC","Security groups","Network ACLs","IAM","WAF","GuardDuty","CloudTrail","CloudWatch","KMS"],
     "frameworks & principles":["Zero trust","Least privilege","Defence in depth","Network segmentation"],
     "programming & scripting":["Python (pandas, scikit-learn)","Bash","SQL","PySpark","Hadoop"],
-    "platforms & tools":["Kali Linux","Ubuntu","Windows","Kubernetes"],
-    "languages":["English (fluent)","French (CEFR B2 speaking)"]
+    "platforms & tools":["Kali Linux","Ubuntu","Windows","Kubernetes"]
   },
+  languages: [
+    "English — fluent (language of study & professional work)",
+    "French — B2 speaking; B1 listening / reading / writing (TEF Canada, 2023)"
+  ],
   projects: [
     { title:"Penetration Test Report — Metasploitable 2",
       desc:"Full root compromise in under five minutes by chaining three High-severity vulns: distcc RCE (CVE-2004-2687), udev priv-esc (CVE-2009-1185), and authenticated DVWA SQLi (CVSS 8.8) that dumped every credential hash. Delivered a client-ready report with rules of engagement, a risk-rating methodology, an exec summary and prioritised remediation.",
@@ -353,8 +357,7 @@ const PROFILES_en = {
     "email":"minhzikm@gmail.com",
     "linkedin":"https://linkedin.com/in/minhazikram",
     "tryhackme":"https://tryhackme.com/p/lillhulk",
-    "leetcode":"https://leetcode.com/u/minhaz2024",
-    "github":"[add your github profile url]"
+    "leetcode":"https://leetcode.com/u/minhaz2024"
   }
 };
 
@@ -383,7 +386,8 @@ const PROFILES_fr = {
     "spécialité":"Sécurité offensive / Red Team",
     "statut":"Étudiant @ Seneca — ouvert aux postes offensifs",
     "tryhackme":"lillhulk — top 8% (Platinum)",
-    "diplôme":"Prévu avril 2027"
+    "diplôme":"Prévu avril 2027",
+    "langues":"Anglais (courant) · Français (B2 à l'oral)"
   },
   skills: {
     "offensif / pentest":["Pentest réseau, web & cloud","Metasploit","Burp Suite","Gobuster","Netcat","OWASP Top 10","Élévation de privilèges Linux","Rétro-ingénierie (notions)","TTP d'attaquant (MITRE ATT&CK)","Attaques niveau 2 (ARP spoofing, DHCP starvation)"],
@@ -393,9 +397,12 @@ const PROFILES_fr = {
     "sécurité cloud (AWS)":["VPC","Groupes de sécurité","ACL réseau","IAM","WAF","GuardDuty","CloudTrail","CloudWatch","KMS"],
     "cadres & principes":["Zero trust","Moindre privilège","Défense en profondeur","Segmentation réseau"],
     "programmation & scripts":["Python (pandas, scikit-learn)","Bash","SQL","PySpark","Hadoop"],
-    "plateformes & outils":["Kali Linux","Ubuntu","Windows","Kubernetes"],
-    "langues":["Anglais (courant)","Français (B2 à l'oral — CECR)"]
+    "plateformes & outils":["Kali Linux","Ubuntu","Windows","Kubernetes"]
   },
+  languages: [
+    "Anglais — courant (langue d'études et de travail)",
+    "Français — B2 à l'oral ; B1 en compréhension / lecture / écriture (TEF Canada, 2023)"
+  ],
   projects: [
     { title:"Rapport de test d'intrusion — Metasploitable 2",
       desc:"Compromission root complète en moins de cinq minutes en enchaînant trois vulnérabilités de sévérité élevée : RCE distcc (CVE-2004-2687), élévation de privilèges udev (CVE-2009-1185) et injection SQL authentifiée dans DVWA (CVSS 8.8) exposant toutes les empreintes de mots de passe. Livré en rapport prêt pour le client : règles d'engagement, méthodologie de notation du risque, résumé exécutif et remédiation priorisée.",
@@ -464,8 +471,7 @@ const PROFILES_fr = {
     "courriel":"minhzikm@gmail.com",
     "linkedin":"https://linkedin.com/in/minhazikram",
     "tryhackme":"https://tryhackme.com/p/lillhulk",
-    "leetcode":"https://leetcode.com/u/minhaz2024",
-    "github":"[ajoutez l'URL de votre GitHub]"
+    "leetcode":"https://leetcode.com/u/minhaz2024"
   }
 };
 
@@ -491,7 +497,7 @@ function blank(){print('&nbsp;');}
 function linkify(v){const val=esc(v);if(/^https?:\/\//i.test(v))return '<a href="'+val+'" target="_blank" rel="noopener">'+val+'</a>';if(v.indexOf('@')>-1&&v.indexOf(' ')===-1)return '<a href="mailto:'+val+'">'+val+'</a>';return val;}
 
 const commands={
-  help(){print('Commands — type one or click a chip:');const it=[['whoami','who I am'],['about','longer intro'],['skills','tools &amp; techniques'],['projects','pentest reports &amp; labs'],['experience','work history'],['certs','certifications'],['education','school &amp; grades'],['ctf','competitions &amp; rankings'],['contact','reach me'],['banner','show banner'],['clear','wipe screen'],['help','this list']];let t='<table>';it.forEach(([c,d])=>t+='<tr><td class="accent">'+c+'</td><td class="dim">'+d+'</td></tr>');print(t+'</table>');},
+  help(){print('Commands — type one or click a chip:');const it=[['whoami','who I am'],['about','longer intro'],['skills','tools &amp; techniques'],['projects','pentest reports &amp; labs'],['experience','work history'],['certs','certifications'],['education','school &amp; grades'],['ctf','competitions &amp; rankings'],['languages','spoken languages'],['contact','reach me'],['banner','show banner'],['clear','wipe screen'],['help','this list']];let t='<table>';it.forEach(([c,d])=>t+='<tr><td class="accent">'+c+'</td><td class="dim">'+d+'</td></tr>');print(t+'</table>');},
   whoami(){print('<span class="accent">'+esc(PROFILE.name)+'</span> <span class="dim">//</span> '+esc(PROFILE.role));print('<span class="amber">"'+esc(PROFILE.tagline)+'"</span>');blank();let t='<table>';for(const k in PROFILE.info)t+='<tr><td class="purple">'+esc(k)+'</td><td>'+esc(PROFILE.info[k])+'</td></tr>';print(t+'</table>');},
   about(){PROFILE.about.forEach(l=>print(esc(l)));},
   skills(){for(const g in PROFILE.skills){print('<span class="accent">['+esc(g)+']</span>');print('  '+PROFILE.skills[g].map(esc).join('  <span class="dim">·</span>  '));blank();}},
@@ -500,13 +506,14 @@ const commands={
   education(){PROFILE.education.forEach(l=>print(l.startsWith('  ')?'<span class="dim">'+esc(l)+'</span>':'<span class="accent">'+esc(l)+'</span>'));},
   ctf(){print('<span class="purple">// competitions &amp; rankings</span>');PROFILE.achievements.forEach(a=>print('<span class="accent">▸</span> '+esc(a)));},
   experience(){PROFILE.experience.forEach(j=>{print('<span class="amber">'+esc(j.role)+'</span>  <span class="dim">'+esc(j.org)+' · '+esc(j.period)+'</span>');j.points.forEach(p=>print('  <span class="accent">▹</span> '+esc(p)));blank();});},
+  languages(){print('<span class="purple">// spoken languages</span>');PROFILE.languages.forEach(l=>print('<span class="accent">▸</span> '+esc(l)));},
   contact(){print('Let\'s connect:');let t='<table>';for(const k in PROFILE.contact)t+='<tr><td class="purple">'+esc(k)+'</td><td>'+linkify(PROFILE.contact[k])+'</td></tr>';print(t+'</table>');},
   banner(){showBanner();},
   clear(){screen.innerHTML='';},
   sudo(){print('<span class="red">[sudo] password for visitor:</span>');print('<span class="red">Nice try. 🙂 Stay in authorized scope.</span>');},
   ls(){print('<span class="purple">about  skills  projects  certs  contact</span>');}
 };
-const ALIASES={'?':'help',man:'help',who:'whoami',info:'whoami',work:'experience',exp:'experience',jobs:'experience',career:'experience',cv:'contact',email:'contact',edu:'education',school:'education',achievements:'ctf',comps:'ctf',competitions:'ctf',ctfs:'ctf'};
+const ALIASES={'?':'help',man:'help',who:'whoami',info:'whoami',work:'experience',exp:'experience',jobs:'experience',career:'experience',cv:'contact',email:'contact',edu:'education',school:'education',achievements:'ctf',comps:'ctf',competitions:'ctf',ctfs:'ctf',lang:'languages',langs:'languages'};
 
 function run(raw){if(booting||awaitingName||awaitingRiddle)return;const cmd=String(raw).trim();echoCommand(cmd);if(!cmd)return;const n=(ALIASES[cmd.toLowerCase().split(' ')[0]]||cmd.toLowerCase().split(' ')[0]);if(commands[n])commands[n]();else print('<span class="red">command not found:</span> '+esc(cmd)+' <span class="dim">— type</span> <span class="accent">help</span>');blank();}
 window.run=run;
@@ -630,7 +637,7 @@ input.addEventListener('keydown',e=>{
 });
 document.querySelector('.window').addEventListener('click',()=>{if(!booting)input.focus();});
 
-const chipCmds=['whoami','about','skills','projects','experience','certs','education','ctf','contact','help'];
+const chipCmds=['whoami','about','skills','projects','experience','certs','education','ctf','languages','contact','help'];
 const cw=document.getElementById('chips');
 chipCmds.forEach(c=>{const b=document.createElement('span');b.className='chip';b.textContent=c;b.addEventListener('click',()=>{if(booting)return;run(c);input.focus();});cw.appendChild(b);});
 
@@ -646,7 +653,7 @@ const UI_STATIC = {
     btnLaunch:"&gt;_ Launch terminal",
     labelLoc:"// location",
     locTitle:"📍 Based in Toronto, Ontario · Canada",
-    locSub:"Permanent Resident, eligible to work in Canada · open to on-site &amp; remote cybersecurity roles — Red or Blue team.",
+    locSub:"Permanent Resident, eligible to work in Canada. Open to cybersecurity roles — offensive or defensive (Red / Blue team), on-site or remote. Speaks English and French.",
     labelShell:'// interactive shell — type <b>help</b> or click a command',
     footer:"built by Minhazuddin Ikram · hosted on GitHub Pages · all artwork original"
   },
@@ -657,7 +664,7 @@ const UI_STATIC = {
     btnLaunch:"&gt;_ Lancer le terminal",
     labelLoc:"// localisation",
     locTitle:"📍 Basé à Toronto, Ontario · Canada",
-    locSub:"Résident permanent, autorisé à travailler au Canada · ouvert aux postes en cybersécurité — Red ou Blue team, sur site &amp; à distance.",
+    locSub:"Résident permanent, autorisé à travailler au Canada. Ouvert aux postes en cybersécurité — offensifs ou défensifs (Red / Blue team), sur site ou à distance. Parle anglais et français.",
     labelShell:'// shell interactif — tapez <b>help</b> ou cliquez une commande',
     footer:"créé par Minhazuddin Ikram · hébergé sur GitHub Pages · illustrations originales"
   }
