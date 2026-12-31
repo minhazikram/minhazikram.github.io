@@ -56,6 +56,12 @@
   .hero .role{margin-top:12px;font-size:1.05rem;color:#ffd9d9}
   .hero .lead{margin-top:14px;color:#ffc2c2;max-width:520px;font-size:.95rem}
   .hero-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  /* language switch */
+  .langsw{position:absolute;top:16px;right:18px;z-index:6;display:flex;gap:3px;
+          background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px}
+  .langsw button{font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;border:none;
+                 background:transparent;color:#ffd9d9;padding:4px 11px;border-radius:999px;transition:.12s}
+  .langsw button.on{background:var(--accent);color:#06240a}
   .btn{display:inline-block;padding:10px 20px;border-radius:7px;font-size:.9rem;font-weight:700;
        font-family:var(--mono);cursor:pointer;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;transition:.14s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -130,6 +136,10 @@
 
 <!-- ===================== RED BANNER / HERO ===================== -->
 <section class="hero">
+  <div class="langsw">
+    <button id="langEn" class="on" type="button" onclick="setLang('en')">EN</button>
+    <button id="langFr" type="button" onclick="setLang('fr')">FR</button>
+  </div>
   <!-- original circuit art (SVG) -->
   <svg class="circuit" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g fill="none" stroke="#ff5a5a" stroke-width="1.4" opacity="0.5">
@@ -154,13 +164,12 @@
 
   <div class="wrap hero-inner">
     <div class="hero-text">
-      <div class="kicker"><span class="blip">▮</span> red team // offensive security</div>
-      <!-- EDIT name + role (also in PROFILE below) -->
+      <div class="kicker" id="kicker"><span class="blip">▮</span> red team // offensive security</div>
       <h1>Minhazuddin Ikram<br><span class="grn">[ lillhulk ]</span></h1>
-      <div class="role">Penetration Testing &amp; Red Teaming · Offensive Security</div>
-      <p class="lead">Offensive security with hands-on depth and plain-English reporting. Top 8% on TryHackMe · CyberSci &amp; Ontario CTF 2026 competitor.</p>
+      <div class="role" id="role">Penetration Testing &amp; Red Teaming · Offensive Security</div>
+      <p class="lead" id="lead">Offensive security with hands-on depth and plain-English reporting. Top 8% on TryHackMe · CyberSci &amp; Ontario CTF 2026 competitor.</p>
       <div class="hero-cta">
-        <a class="btn primary" href="#terminal">&gt;_ Launch terminal</a>
+        <a class="btn primary" id="btnLaunch" href="#terminal">&gt;_ Launch terminal</a>
         <a class="btn" href="https://linkedin.com/in/minhazikram" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://tryhackme.com/p/lillhulk" target="_blank" rel="noopener">TryHackMe</a>
         <a class="btn" href="#terminal" onclick="setTimeout(()=>run('contact'),300)">Contact</a>
@@ -189,9 +198,9 @@
 <section class="loc-section">
   <div class="wrap loc-wrap">
     <div class="loc-info">
-      <div class="section-label">// location</div>
-      <h3>📍 Based in Toronto, Ontario · Canada</h3>
-      <p class="loc-sub">Permanent Resident, eligible to work in Canada · open to on-site &amp; remote offensive security roles.</p>
+      <div class="section-label" id="labelLoc">// location</div>
+      <h3 id="locTitle">📍 Based in Toronto, Ontario · Canada</h3>
+      <p class="loc-sub" id="locSub">Permanent Resident, eligible to work in Canada · open to on-site &amp; remote offensive security roles.</p>
     </div>
     <div class="loc-map">
       <!-- Free OpenStreetMap embed (no API key). To move the pin, change the marker lat,lon and bbox below. -->
@@ -204,7 +213,7 @@
 <!-- ===================== INTERACTIVE TERMINAL ===================== -->
 <section class="term-section" id="terminal">
   <div class="wrap">
-    <div class="section-label">// interactive shell — type <b>help</b> or click a command</div>
+    <div class="section-label" id="labelShell">// interactive shell — type <b>help</b> or click a command</div>
     <div class="window">
       <div class="titlebar">
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
@@ -220,14 +229,14 @@
   </div>
 </section>
 
-<footer class="wrap">built by Minhazuddin Ikram · hosted on GitHub Pages · all artwork original</footer>
+<footer class="wrap" id="siteFooter">built by Minhazuddin Ikram · hosted on GitHub Pages · all artwork original</footer>
 
 <script>
 /* =======================================================================
    EDIT ONLY THIS PROFILE BLOCK. Keep the quotes. Add/remove array items.
    List only things that are actually true.
    ======================================================================= */
-const PROFILE = {
+const PROFILES_en = {
   handle:  "lillhulk",
   name:    "Minhazuddin Mohammad Ikram",
   role:    "Penetration Testing & Red Teaming · Offensive Security",
@@ -336,6 +345,121 @@ const PROFILE = {
     "github":"[add your github profile url]"
   }
 };
+
+/* ---- French version (proofread recommended — translated from your resume) ---- */
+const PROFILES_fr = {
+  handle:  "lillhulk",
+  name:    "Minhazuddin Mohammad Ikram",
+  role:    "Tests d'intrusion & Red Team · Sécurité offensive",
+  tagline: "Sécurité offensive : expertise pratique et rapports clairs.",
+  about: [
+    "Étudiant en cybersécurité et gestion des menaces à Seneca Polytechnic, fort de sept",
+    "années d'administration Linux et de support back-end. L'essentiel de ce temps a servi",
+    "à analyser journaux et captures de paquets pour comprendre pourquoi des systèmes en",
+    "production tombaient en panne, puis à documenter le correctif pour qu'il tienne.",
+    "",
+    "À Seneca, j'ai bâti des pipelines IDS et SIEM, mené des évaluations de vulnérabilités",
+    "sur des cibles réelles, durci des environnements AWS et livré un rapport de test",
+    "d'intrusion complet avec résumé exécutif et plan de remédiation priorisé.",
+    "",
+    "Participant au CyberSci Regionals et au Ontario Cyber Security CTF (2026) ; je figure",
+    "dans le top 8% sur TryHackMe. Je souhaite apporter ce mélange de maîtrise technique et",
+    "de rédaction claire à une équipe de sécurité offensive / red team."
+  ],
+  info: {
+    "localisation":"Toronto, ON (autorisé à travailler au Canada)",
+    "spécialité":"Sécurité offensive / Red Team",
+    "statut":"Étudiant @ Seneca — ouvert aux postes offensifs",
+    "tryhackme":"lillhulk — top 8% (Platinum)",
+    "diplôme":"Prévu avril 2027"
+  },
+  skills: {
+    "offensif / pentest":["Pentest réseau, web & cloud","Metasploit","Burp Suite","Gobuster","Netcat","OWASP Top 10","Élévation de privilèges Linux","Rétro-ingénierie (notions)","TTP d'attaquant (MITRE ATT&CK)","Attaques niveau 2 (ARP spoofing, DHCP starvation)"],
+    "gestion des vulnérabilités":["OpenVAS","Nikto","Nmap","Qualys (notions)","Scoring CVSS","Recherche de vulnérabilités","Recherche NVD & CWE"],
+    "détection / surveillance":["Suricata","Elastic Stack (Elasticsearch, Kibana, Filebeat)","Wireshark","MITRE ATT&CK","Analyse de journaux Linux & Windows"],
+    "réseau (CCNA)":["TCP/IP","DNS","Routage","Commutation","VLAN","802.1X","DHCP snooping","Dynamic ARP Inspection"],
+    "sécurité cloud (AWS)":["VPC","Groupes de sécurité","ACL réseau","IAM","WAF","GuardDuty","CloudTrail","CloudWatch","KMS"],
+    "cadres & principes":["Zero trust","Moindre privilège","Défense en profondeur","Segmentation réseau"],
+    "programmation & scripts":["Python (pandas, scikit-learn)","Bash","SQL","PySpark","Hadoop"],
+    "plateformes & outils":["Kali Linux","Ubuntu","Windows","Kubernetes"],
+    "langues":["Anglais (courant)","Français (B2 à l'oral — CECR)"]
+  },
+  projects: [
+    { title:"Rapport de test d'intrusion — Metasploitable 2",
+      desc:"Compromission root complète en moins de cinq minutes en enchaînant trois vulnérabilités de sévérité élevée : RCE distcc (CVE-2004-2687), élévation de privilèges udev (CVE-2009-1185) et injection SQL authentifiée dans DVWA (CVSS 8.8) exposant toutes les empreintes de mots de passe. Livré en rapport prêt pour le client : règles d'engagement, méthodologie de notation du risque, résumé exécutif et remédiation priorisée.",
+      tags:["metasploit","nmap","reporting"], link:"" },
+    { title:"Labos d'exploitation — réseau de 55 hôtes",
+      desc:"Compromission d'un site Drupal 7 et d'un serveur IRC piégé avec Metasploit après énumération de 55 hôtes dont des routeurs Cisco et un contrôleur de domaine Windows. Élévation d'un accès web jusqu'à root via une injection de commande trouvée avec Burp, une capability Linux mal configurée et un mot de passe en clair. Limites de la détection démontrées : charge de test repérée par seulement 56/72 moteurs antivirus.",
+      tags:["metasploit","burp","privesc"], link:"" },
+    { title:"Évaluation de vulnérabilités — OpenVAS + Nikto",
+      desc:"Priorisation de 36 CVE (13 critiques / 10 élevées / 40 moyennes), plaçant en tête un système d'exploitation en fin de vie à CVSS 10.0. Nikto exécuté en parallèle d'OpenVAS pour détecter 17 problèmes web manqués, dont des en-têtes de sécurité absents et des listings de répertoires ouverts.",
+      tags:["openvas","nikto","cvss"], link:"" },
+    { title:"Surveillance réseau & analyse d'attaques niveau 2",
+      desc:"Déploiement d'un pipeline IDS Suricata sur deux VM transférant vers Kibana via Filebeat, alertes confirmées sous scans de ports et SYN floods. ARP spoofing et DHCP starvation menés en labo fermé, puis documentation des défenses niveau 2 : DHCP snooping, DAI, port security, 802.1X et segmentation VLAN.",
+      tags:["suricata","wireshark","layer-2"], link:"" },
+    { title:"Sécurité cloud AWS",
+      desc:"Construction d'un VPC avec sous-réseaux publics/privés verrouillés par groupes de sécurité et ACL réseau, limitant le SSH à un unique hôte rebond. Blocage d'injections SQL derrière un équilibreur de charge + AWS WAF avec CAPTCHA de connexion, et détection de rappels de maliciels via alertes GuardDuty.",
+      tags:["aws","waf","guardduty"], link:"" },
+    { title:"Analytique de données de sécurité",
+      desc:"Détection de force brute via un job Hadoop MapReduce en Python analysant les journaux d'authentification Linux et classant les IP sources par échecs de connexion SSH. Entraînement d'un modèle de détection d'intrusion sur ~5 000 connexions étiquetées, où les connexions par minute et les échecs de connexion se sont révélés les indicateurs les plus forts.",
+      tags:["python","hadoop","ml"], link:"" }
+  ],
+  certs: [
+    { name:"CCNA (Cisco)", status:"certifié" },
+    { name:"Cisco Ethical Hacker", status:"2026" },
+    { name:"Cisco Junior Cybersecurity Analyst Career Path", status:"2026" },
+    { name:"AWS Academy Cloud Security Foundations", status:"2026" },
+    { name:"Google Cybersecurity Certificate", status:"2025" },
+    { name:"Google IT Support Certificate", status:"2025" },
+    { name:"Cisco Introduction to Cybersecurity", status:"complété" }
+  ],
+  achievements: [
+    "CyberSci Regionals 2026 — compétiteur en équipe (Toronto, ON)",
+    "Ontario Cyber Security CTF 2026 — compétiteur en équipe",
+    "TryHackMe — top 8% (ligue Platinum) ; parcours Jr Penetration Tester",
+    "Hack The Box Starting Point — 5 machines (Telnet, FTP, SMB, Redis, SQLi)",
+    "En cours : LeetCode (algorithmique en Python), labos Kubernetes KodeKloud, pratique du system design"
+  ],
+  education: [
+    "Certificat d'études collégiales de l'Ontario — Cybersécurité et gestion des menaces (stage / CYTC)",
+    "  Seneca Polytechnic, Toronto, ON · Prévu avril 2027",
+    "  Tableau d'honneur du président, automne 2026 — A+ dans les six cours, GPA 4.0 (session et programme)",
+    "  Automne 2026 (complété) : Information Security, Security Architecture, Ethical Hacking, IT Security, Security for Cloud, Data Analytics for Cybersecurity",
+    "  Hiver 2027 (en cours) : IT Security Forensics, Threat Investigation, Authentication & Access Control, Mobile Application Security Assessment, IT Security Capstone Project",
+    "Baccalauréat ès sciences, informatique et génie — North South University, Dhaka, Bangladesh · 2012"
+  ],
+  experience: [
+    { role:"Ingénieur de support back-end (à distance)", org:"Revival Software", period:"déc. 2024 – présent",
+      points:["Résoudre les incidents en production en remontant à la cause racine via journaux applicatifs, captures de paquets et réponses d'API, puis documenter le correctif et la remédiation.",
+              "Déboguer les défaillances d'API REST et MySQL en inspectant les charges de requête/réponse et le comportement des requêtes, et reproduire les pannes côté back-end.",
+              "Maintenir les services en santé en surveillant le comportement serveur/applicatif et en agissant sur les alertes avant qu'elles n'atteignent les utilisateurs.",
+              "Renforcement de la sécurité des comptes par le déploiement de l'authentification multifacteur.",
+              "Réduction du risque de sécurité et d'infrastructure en collaborant avec les développeurs pour combler les failles sur Linux, API REST et MySQL.",
+              "Diminution des efforts répétitifs de support grâce à des scripts d'automatisation Python."] },
+    { role:"Représentant du service à la clientèle (entrant)", org:"IOS Solution", period:"sept. 2024 – nov. 2024",
+      points:["Résolution des problèmes clients dès le premier contact, dans la mesure du possible, par le diagnostic des appels entrants.",
+              "Atteinte des objectifs de vente par le traitement exact des transactions et la recommandation de produits et services adaptés à chaque client."] },
+    { role:"Administrateur systèmes junior", org:"Fly Airlink BD", period:"juin 2021 – août 2024",
+      points:["Maximisation de la disponibilité des serveurs Linux en résolvant les pannes réseau sur TCP/IP, DNS, HTTP et SSH.",
+              "Maintien de systèmes à jour et sécurisés par l'application des mises à jour d'OS et de paquets et la gestion des comptes et permissions.",
+              "Amélioration des performances applicatives par l'optimisation de requêtes MySQL lentes, et automatisation des tâches récurrentes avec Bash."] },
+    { role:"Développeur associé", org:"NeedbazarBD", period:"mai 2019 – mai 2021",
+      points:["Correction des défauts d'applications web back-end par diagnostic via les journaux applicatifs.",
+              "Fiabilisation de la couche de données par la maintenance et l'interrogation des bases MySQL derrière les applications.",
+              "Réduction de l'effort manuel par la création de petits outils Python pour automatiser les tâches répétitives."] }
+  ],
+  contact: {
+    "courriel":"minhzikm@gmail.com",
+    "linkedin":"https://linkedin.com/in/minhazikram",
+    "tryhackme":"https://tryhackme.com/p/lillhulk",
+    "leetcode":"https://leetcode.com/u/minhaz2024",
+    "github":"[ajoutez l'URL de votre GitHub]"
+  }
+};
+
+const PROFILES = { en: PROFILES_en, fr: PROFILES_fr };
+let lang = (function(){ try { return localStorage.getItem('lh_lang') || 'en'; } catch(e){ return 'en'; } })();
+let PROFILE = PROFILES[lang];
 /* ===================== END EDITABLE PROFILE ========================= */
 
 const screen=document.getElementById('screen');
@@ -501,6 +625,53 @@ chipCmds.forEach(c=>{const b=document.createElement('span');b.className='chip';b
 // binary rain in the red banner
 (function(){const wrap=document.getElementById('binrain');const cols=14;for(let i=0;i<cols;i++){const s=document.createElement('div');s.className='bincol';s.style.left=(i/cols*100)+'%';s.style.animationDuration=(6+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*8)+'s';let txt='';for(let j=0;j<40;j++)txt+=(Math.random()<.5?'0':'1')+'\n';s.textContent=txt;wrap.appendChild(s);}})();
 
+// ---------- language switch (static hero/location/footer chrome) ----------
+const UI_STATIC = {
+  en: {
+    kicker:'<span class="blip">▮</span> red team // offensive security',
+    role:"Penetration Testing &amp; Red Teaming · Offensive Security",
+    lead:"Offensive security with hands-on depth and plain-English reporting. Top 8% on TryHackMe · CyberSci &amp; Ontario CTF 2026 competitor.",
+    btnLaunch:"&gt;_ Launch terminal",
+    labelLoc:"// location",
+    locTitle:"📍 Based in Toronto, Ontario · Canada",
+    locSub:"Permanent Resident, eligible to work in Canada · open to on-site &amp; remote offensive security roles.",
+    labelShell:'// interactive shell — type <b>help</b> or click a command',
+    footer:"built by Minhazuddin Ikram · hosted on GitHub Pages · all artwork original"
+  },
+  fr: {
+    kicker:'<span class="blip">▮</span> red team // sécurité offensive',
+    role:"Tests d'intrusion &amp; Red Team · Sécurité offensive",
+    lead:"Sécurité offensive : expertise pratique et rapports clairs. Top 8% sur TryHackMe · participant CyberSci &amp; Ontario CTF 2026.",
+    btnLaunch:"&gt;_ Lancer le terminal",
+    labelLoc:"// localisation",
+    locTitle:"📍 Basé à Toronto, Ontario · Canada",
+    locSub:"Résident permanent, autorisé à travailler au Canada · ouvert aux postes en sécurité offensive, sur site &amp; à distance.",
+    labelShell:'// shell interactif — tapez <b>help</b> ou cliquez une commande',
+    footer:"créé par Minhazuddin Ikram · hébergé sur GitHub Pages · illustrations originales"
+  }
+};
+function applyStatic(){
+  const u=UI_STATIC[lang]||UI_STATIC.en;
+  const set=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
+  set('kicker',u.kicker);set('role',u.role);set('lead',u.lead);set('btnLaunch',u.btnLaunch);
+  set('labelLoc',u.labelLoc);set('locTitle',u.locTitle);set('locSub',u.locSub);
+  set('labelShell',u.labelShell);set('siteFooter',u.footer);
+  document.documentElement.lang=lang;
+  const be=document.getElementById('langEn'),bf=document.getElementById('langFr');
+  if(be&&bf){be.classList.toggle('on',lang==='en');bf.classList.toggle('on',lang==='fr');}
+}
+function setLang(l){
+  if(l!=='en'&&l!=='fr')return;
+  if(l===lang)return;
+  lang=l;PROFILE=PROFILES[lang];
+  try{localStorage.setItem('lh_lang',l);}catch(e){}
+  applyStatic();
+  // if the user is already past boot/name/riddle, refresh the shell in the new language
+  if(!booting&&!awaitingName&&!awaitingRiddle){screen.innerHTML='';showBanner();input.focus();}
+}
+window.setLang=setLang;
+
+applyStatic();
 boot(0);
 </script>
 </body>
