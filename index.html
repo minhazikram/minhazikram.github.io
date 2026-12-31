@@ -140,13 +140,13 @@
          font-family:var(--mono);font-size:11.5px;color:var(--text);padding:11px 12px;
          box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(4px)}
   .recon.show{display:block}
-  .recon-hd{color:var(--accent);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:7px}
-  .recon-hd::before{content:"";width:7px;height:7px;border-radius:50%;background:#39ff14;box-shadow:0 0 8px #39ff14;animation:idpulse 1.4s infinite}
+  .recon-hd{color:var(--accent);font-weight:700;margin-bottom:8px;line-height:1.35}
+  .recon-hd::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#39ff14;box-shadow:0 0 8px #39ff14;margin-right:6px;vertical-align:middle;animation:idpulse 1.4s infinite}
   .recon-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #1c3a1c}
   .recon-row:last-child{border-bottom:none}
   .recon-row span{color:var(--dim)}
   .recon-row b{color:var(--amber);font-weight:600;text-align:right;word-break:break-word;max-width:140px}
-  @media(max-width:720px){.recon.show{display:none}}
+  @media(max-width:720px){.recon{position:static;right:auto;bottom:auto;width:auto;margin:22px 16px 0;box-shadow:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -260,7 +260,7 @@
 
 <!-- live session recon panel (fills in after sign-in) -->
 <aside class="recon" id="recon" aria-hidden="true">
-  <div class="recon-hd">live session</div>
+  <div class="recon-hd" id="recon-hd">live session</div>
   <div class="recon-row"><span>visitor</span><b id="rc-name">—</b></div>
   <div class="recon-row"><span>ip</span><b id="rc-ip">…</b></div>
   <div class="recon-row"><span>location</span><b id="rc-geo">…</b></div>
@@ -770,6 +770,7 @@ function updateRecon(){
   set('rc-screen',window.screen.width+'×'+window.screen.height);
   try{set('rc-tz',Intl.DateTimeFormat().resolvedOptions().timeZone||'—');}catch(e){}
   set('rc-name',(visitorName&&visitorName!=='visitor')?visitorName:'—');
+  set('recon-hd',(visitorName&&visitorName!=='visitor')?('No worries, '+visitorName+' — getting to know you better… 🃏'):'live session');
   set('rc-ip',visitorIP||'…');
   set('rc-geo',visitorGeo||'…');
   var r=document.getElementById('recon');
