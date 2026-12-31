@@ -97,6 +97,7 @@
   .screen{height:52vh;min-height:340px;overflow-y:auto;padding:16px 18px;scroll-behavior:smooth}
   .screen::-webkit-scrollbar{width:8px}.screen::-webkit-scrollbar-thumb{background:#1d3a1d;border-radius:4px}
   .line{white-space:pre-wrap;word-break:break-word}
+  .ascii{display:inline-block;white-space:pre;word-break:normal;line-height:1.08;font-size:clamp(8px,2.2vw,14px)}
   .accent{color:var(--accent)}.amber{color:var(--amber)}.red{color:#ff6b6b}.purple{color:var(--purple)}.dim{color:var(--dim)}
   table{border-collapse:collapse;margin:3px 0}td{padding:1px 18px 1px 0;vertical-align:top}
   .chips{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-top:1px solid #122012}
@@ -144,6 +145,8 @@
       <p class="lead">Offensive security with hands-on depth and plain-English reporting. Top 8% on TryHackMe · CyberSci &amp; Ontario CTF 2026 competitor.</p>
       <div class="hero-cta">
         <a class="btn primary" href="#terminal">&gt;_ Launch terminal</a>
+        <a class="btn" href="https://linkedin.com/in/minhazikram" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://tryhackme.com/p/lillhulk" target="_blank" rel="noopener">TryHackMe</a>
         <a class="btn" href="#terminal" onclick="setTimeout(()=>run('contact'),300)">Contact</a>
       </div>
     </div>
@@ -229,12 +232,15 @@ const PROFILE = {
     "graduation":"Expected April 2027"
   },
   skills: {
-    "offensive / exploit":["Metasploit","Burp Suite","Nmap","Gobuster","Netcat","OWASP Top 10","Linux privesc","MITRE ATT&CK"],
-    "vuln management":["OpenVAS","Nikto","Qualys","CVSS scoring","NVD / CWE research"],
-    "detection / monitoring":["Suricata","Elastic Stack","Kibana","Filebeat","Wireshark"],
-    "cloud (AWS)":["VPC","IAM","WAF","GuardDuty","CloudTrail","CloudWatch","KMS"],
-    "networking (CCNA)":["TCP/IP","DNS","VLANs","802.1X","DHCP snooping","Dynamic ARP Inspection"],
-    "scripting":["Python","Bash","SQL","PySpark"]
+    "offensive / pentest":["Network, web-app & cloud pentesting","Metasploit","Burp Suite","Gobuster","Netcat","OWASP Top 10","Linux privilege escalation","Reverse engineering (fundamentals)","Attacker TTPs (MITRE ATT&CK)","Layer-2 attacks (ARP spoofing, DHCP starvation)"],
+    "vuln management":["OpenVAS","Nikto","Nmap","Qualys (fundamentals)","CVSS scoring","Vulnerability research","NVD & CWE research"],
+    "detection / monitoring":["Suricata","Elastic Stack (Elasticsearch, Kibana, Filebeat)","Wireshark","MITRE ATT&CK","Linux & Windows log analysis"],
+    "networking (CCNA)":["TCP/IP","DNS","Routing","Switching","VLANs","802.1X","DHCP snooping","Dynamic ARP Inspection"],
+    "cloud security (AWS)":["VPC","Security groups","Network ACLs","IAM","WAF","GuardDuty","CloudTrail","CloudWatch","KMS"],
+    "frameworks & principles":["Zero trust","Least privilege","Defence in depth","Network segmentation"],
+    "programming & scripting":["Python (pandas, scikit-learn)","Bash","SQL","PySpark","Hadoop"],
+    "platforms & tools":["Kali Linux","Ubuntu","Windows","Kubernetes"],
+    "languages":["English (fluent)","French (CEFR B2 speaking)"]
   },
   projects: [
     { title:"Penetration Test Report — Metasploitable 2",
@@ -343,7 +349,7 @@ function showBanner(){
 '██║  ██║██║  ██║╚██████╗██║  ██╗███████╗██████╔╝\n'+
 '╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═════╝ \n';
   print('<span style="color:#ff2e2e;font-weight:700;letter-spacing:2px">⚠  YOU ARE BEING HACKED  ⚠</span>');
-  print('<span style="color:#ff2e2e;text-shadow:0 0 10px rgba(255,46,46,.6)">'+esc(art)+'</span>');
+  print('<span class="ascii" style="color:#ff2e2e;text-shadow:0 0 10px rgba(255,46,46,.6)">'+esc(art)+'</span>');
   print('<span class="dim">…just kidding. you\'re on '+esc(PROFILE.name)+'\'s portfolio.</span>');
   blank();
   print('<span class="amber">'+esc(PROFILE.name)+'</span> <span class="dim">·</span> '+esc(PROFILE.role));
